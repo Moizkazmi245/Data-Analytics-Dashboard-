@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <div class="header">
+            <h1>📊 Analytics Dashboard</h1>
+            <p>Real-time insights and performance metrics</p>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label>Date Range</label>
+                <select id="dateRange">
+                    <option value="7">Last 7 days</option>
+                    <option value="30" selected>Last 30 days</option>
+                    <option value="90">Last 90 days</option>
+                    <option value="365">Last year</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>Metric Type</label>
+                <select id="metricType">
+                    <option value="revenue">Revenue</option>
+                    <option value="users" selected>Users</option>
+                    <option value="sessions">Sessions</option>
+                    <option value="conversions">Conversions</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label>Region</label>
+                <select id="region">
+                    <option value="all" selected>All Regions</option>
+                    <option value="us">United States</option>
+                    <option value="eu">Europe</option>
+                    <option value="asia">Asia</option>
+                </select>
+            </div>
+            <button class="refresh-btn" onclick="refreshData()">🔄 Refresh Data</button>
+        </div>
+
+        <div class="metrics-grid" id="metricsGrid">
+            <!-- Metrics will be populated by JavaScript -->
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-container">
+                <div class="chart-title">📈 Traffic Trends</div>
+                <canvas id="trafficChart" width="400" height="200"></canvas>
+            </div>
+            <div class="chart-container">
+                <div class="chart-title">🥧 Traffic Sources</div>
+                <canvas id="sourceChart" width="400" height="200"></canvas>
+            </div>
+            <div class="chart-container">
+                <div class="chart-title">📊 Revenue by Category</div>
+                <canvas id="revenueChart" width="400" height="200"></canvas>
+            </div>
+            <div class="chart-container">
+                <div class="chart-title">🌍 Geographic Distribution</div>
+                <canvas id="geoChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+
+        <div class="data-table">
+            <div class="table-title">📋 Recent Activity</div>
+            <table id="dataTable">
+                <thead>
+                    <tr>
+                        <th onclick="sortTable(0)">Date</th>
+                        <th onclick="sortTable(1)">User</th>
+                        <th onclick="sortTable(2)">Action</th>
+                        <th onclick="sortTable(3)">Value</th>
+                        <th onclick="sortTable(4)">Status</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- Table data will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script src="./main.js"></script>
+</body>
+</html>
